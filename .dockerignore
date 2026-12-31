@@ -11,6 +11,7 @@
 !public/
 !packages/
 !scripts/
+!self-hosted/
 !tsconfig.json
 
 # keep (sub)sub directories at the end to exclude from explicit included
@@ -18,3 +19,5 @@
 **/build
 **/dist
 **/node_modules
+self-hosted/.env
+self-hosted/data

@@ -38,6 +38,10 @@ interface ImportMetaEnv {
 
   VITE_APP_GIT_SHA: string;
 
+  // "true" builds the app with accounts and saved designs, see
+  // self-hosted/README.md
+  VITE_APP_SELF_HOSTED?: string;
+
   MODE: string;
 
   DEV: string;

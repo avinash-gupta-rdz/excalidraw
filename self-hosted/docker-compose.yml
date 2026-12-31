@@ -1,0 +1,43 @@
+name: excalidraw-designs
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: self-hosted/Dockerfile
+    environment:
+      PUBLIC_URL: https://${DOMAIN:?Set DOMAIN in self-hosted/.env}
+      # Caddy, the only one who can reach this service, tells who is asking
+      TRUST_PROXY: "true"
+    volumes:
+      - designs:/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  # gets and renews the HTTPS certificate
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in self-hosted/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  designs:
+  caddy-data:
+  caddy-config:
