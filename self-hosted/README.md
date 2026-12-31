@@ -15,6 +15,8 @@ docker compose logs app     # shows the link to create your account
 
 The link in the log creates the administrator, and works once. There is no public sign-up: invite others under your name → _Account and people_.
 
+With Cloudflare's proxy in front, set its SSL/TLS mode to _Full (strict)_. _Flexible_ redirects forever.
+
 ## Designs
 
 - Saved within about a second of a change. The status is at the top right of the editor.
